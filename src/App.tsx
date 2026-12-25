@@ -295,7 +295,7 @@ ${url}` })
   useEffect(() => {
     if (!pendingDownload) return
     setPendingDownload(false)
-    if (result.settings) download()
+    if (result.settings) void download()
   }, [pendingDownload, result.settings])
   const guideUrl = new URL('llms.txt', location.href.split('#')[0])
   async function copyAiRequest() {

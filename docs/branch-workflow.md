@@ -6,7 +6,7 @@
 
 1. Work in a worktree the host manages, based on current `origin/main`. A T3 Code thread on the main checkout moves itself with `t3_worktree_handoff` before editing; the project's worktree script runs `pnpm install --frozen-lockfile`. Without host worktree tools, use `git worktree add` and run `pnpm install --frozen-lockfile`.
 2. Commit work in progress instead of using `git stash`: stashes are shared by every worktree.
-3. Make the change and run `pnpm check:schedule`, `pnpm check:contrast` and `pnpm build` (see [verification](verification.md)).
+3. Make the change and run `pnpm lint`, `pnpm check:schedule`, `pnpm check:contrast` and `pnpm build` (see [verification](verification.md)).
 4. End every code task with a commit and a pull request to `main`, without being asked. Opening a PR is safe; only a merge deploys GitHub Pages.
 5. The `build` job runs on the PR. Watch it and fix failures until it passes. To merge without waiting, queue it with `gh pr merge --auto --merge`; GitHub merges once the required checks pass.
 6. Merge only when the user asks, with a merge commit.
